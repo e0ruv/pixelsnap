@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PixelSnap — 이미지 압축·포맷 변환·SNS 비율 크롭·EXIF 제거 (무료, 브라우저에서)</title>
+<meta name="description" content="PixelSnap은 이미지 압축·포맷 변환(WebP/JPEG/PNG), 인스타·릴스·유튜브 비율 크롭, EXIF·GPS 메타데이터 제거를 브라우저에서 무료로 처리하는 도구입니다. 사진은 서버로 전송되지 않고 내 기기에서만 처리됩니다.">
+<meta name="keywords" content="이미지 압축, WebP 변환, SNS 비율 크롭, 인스타 4:5, 릴스 9:16, EXIF 제거, GPS 위치 삭제, 무료 이미지 도구">
+<link rel="canonical" href="https://e0ruv.github.io/pixelsnap/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0a0a0f">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PixelSnap">
+<meta property="og:title" content="PixelSnap — 이미지 압축·변환·크롭·EXIF 제거">
+<meta property="og:description" content="업로드 없이 브라우저에서 끝내는 이미지 미니툴. 압축·포맷 변환, SNS 비율 크롭, EXIF·GPS 제거.">
+<meta property="og:url" content="https://e0ruv.github.io/pixelsnap/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="PixelSnap — 이미지 압축·변환·크롭·EXIF 제거">
+<meta name="twitter:description" content="업로드 없이 브라우저에서 끝내는 이미지 미니툴. 압축·포맷 변환, SNS 비율 크롭, EXIF·GPS 제거.">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="apple-touch-icon" href="./favicon.svg">
+<link rel="stylesheet" href="./css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "PixelSnap",
+  "url": "https://e0ruv.github.io/pixelsnap/",
+  "description": "이미지 압축·포맷 변환(WebP/JPEG/PNG), SNS 비율 크롭(1:1·4:5·9:16·16:9·3:4), EXIF·GPS 메타데이터 제거를 브라우저에서 무료로 처리하는 클라이언트 사이드 이미지 도구.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any modern web browser",
+  "browserRequirements": "Requires JavaScript and Canvas",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": [
+    "이미지 일괄 압축 및 WebP/JPEG/PNG 포맷 변환",
+    "최대 가로·세로 크기 조절 (비율 유지)",
+    "SNS 비율 크롭 (1:1, 4:5, 9:16, 16:9, 3:4)",
+    "EXIF·GPS 메타데이터 제거",
+    "100% 브라우저 내 처리 (서버 업로드 없음)"
+  ]
+}
+</script>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+
+<header class="site-header">
+  <a class="brand" href="./" aria-label="PixelSnap 홈">
+    <svg class="brand-mark" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true">
+      <defs>
+        <linearGradient id="bmg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#8b6cff"/><stop offset="1" stop-color="#3ee8c0"/>
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="16" fill="#0d0d16"/>
+      <path d="M22 14h-6a2 2 0 0 0-2 2v6M42 14h6a2 2 0 0 1 2 2v6M22 50h-6a2 2 0 0 1-2-2v-6M42 50h6a2 2 0 0 0 2-2v-6" fill="none" stroke="url(#bmg)" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="32" cy="32" r="8" fill="none" stroke="url(#bmg)" stroke-width="4"/>
+      <circle cx="32" cy="32" r="2.5" fill="#3ee8c0"/>
+    </svg>
+    <span class="brand-name">PixelSnap</span>
+  </a>
+  <span class="privacy-pill" title="모든 이미지는 서버에 전송되지 않고 내 기기에서만 처리됩니다">
+    <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    기기 내 처리
+  </span>
+</header>
+
+<main class="wrap">
+  <section class="hero" aria-labelledby="heroTitle">
+    <p class="eyebrow">ZERO UPLOAD · 100% ON-DEVICE</p>
+    <h1 id="heroTitle">이미지 작업, <span class="grad-text">브라우저에서 끝.</span></h1>
+    <p class="hero-sub">압축·포맷 변환, SNS 비율 크롭, EXIF·GPS 제거까지 — 모든 이미지는 서버에 전송되지 않고 내 기기에서만 처리됩니다.</p>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="도구 선택">
+    <button class="tab is-active" role="tab" id="tab-compress" aria-selected="true" aria-controls="panel-compress" data-tab="compress">
+      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 15v4a1 1 0 0 0 1 1h4M20 9V5a1 1 0 0 0-1-1h-4M9 15l-5 5M15 9l5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>압축·변환</span>
+    </button>
+    <button class="tab" role="tab" id="tab-crop" aria-selected="false" aria-controls="panel-crop" data-tab="crop">
+      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M6 2v16a0 0 0 0 0 0 0h16M2 6h16v16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>SNS 크롭</span>
+    </button>
+    <button class="tab" role="tab" id="tab-exif" aria-selected="false" aria-controls="panel-exif" data-tab="exif">
+      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>EXIF 제거</span>
+    </button>
+  </nav>
+
+  <!-- ============ 1. COMPRESS & CONVERT ============ -->
+  <section class="panel is-active" id="panel-compress" role="tabpanel" aria-labelledby="tab-compress">
+    <div class="card">
+      <label class="dropzone" id="compressDrop" for="compressInput">
+        <span class="dz-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 16V4m0 0L7 9m5-5l5 5M4 17v1a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="dz-title">이미지를 끌어다 놓거나 눌러서 선택</span>
+        <span class="dz-sub">JPG · PNG · WebP · GIF · 여러 장 한 번에 가능</span>
+      </label>
+      <input type="file" id="compressInput" accept="image/jpeg,image/png,image/webp,image/gif,image/*" multiple hidden>
+
+      <div class="options">
+        <div class="opt-block">
+          <span class="opt-label">출력 포맷</span>
+          <div class="seg" role="group" aria-label="출력 포맷" id="compFormat">
+            <button type="button" class="seg-btn is-active" data-value="image/webp">WebP</button>
+            <button type="button" class="seg-btn" data-value="image/jpeg">JPEG</button>
+            <button type="button" class="seg-btn" data-value="image/png">PNG</button>
+          </div>
+        </div>
+
+        <div class="opt-block">
+          <div class="opt-label-row">
+            <label class="opt-label" for="compQuality">품질</label>
+            <output class="opt-value" id="compQualityVal" for="compQuality">82%</output>
+          </div>
+          <input type="range" id="compQuality" min="10" max="100" step="1" value="82">
+          <p class="hint" id="compQualityHint" hidden>PNG는 무손실 포맷이라 품질 설정이 적용되지 않아요.</p>
+        </div>
+
+        <div class="opt-block opt-resize">
+          <span class="opt-label">최대 크기 (px)</span>
+          <div class="resize-row">
+            <label class="sr-only" for="compMaxW">최대 가로</label>
+            <input type="number" id="compMaxW" inputmode="numeric" min="1" max="20000" placeholder="가로">
+            <span class="x">×</span>
+            <label class="sr-only" for="compMaxH">최대 세로</label>
+            <input type="number" id="compMaxH" inputmode="numeric" min="1" max="20000" placeholder="세로">
+            <label class="lock-toggle" title="가로세로 비율 유지">
+              <input type="checkbox" id="compLock" checked>
+              <span>비율 유지</span>
+            </label>
+          </div>
+          <p class="hint">비어 있으면 원본 크기 그대로예요. 비율 유지를 끄면 가로·세로를 따로 지정할 수 있어요.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="list-head" id="compSummary" hidden>
+      <div class="summary-text" id="compSummaryText"></div>
+      <div class="list-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="compSaveAll">모두 저장</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="compClear">비우기</button>
+      </div>
+    </div>
+    <ul class="items" id="compItems" aria-live="polite"></ul>
+  </section>
+
+  <!-- ============ 2. SOCIAL CROP ============ -->
+  <section class="panel" id="panel-crop" role="tabpanel" aria-labelledby="tab-crop" hidden>
+    <div class="card" id="cropPickCard">
+      <label class="dropzone" id="cropDrop" for="cropInput">
+        <span class="dz-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28"><path d="M6 2v16h16M2 6h16v16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="dz-title">크롭할 이미지 선택</span>
+        <span class="dz-sub">JPG · PNG · WebP · GIF</span>
+      </label>
+      <input type="file" id="cropInput" accept="image/jpeg,image/png,image/webp,image/gif,image/*" hidden>
+    </div>
+
+    <div class="card crop-workspace" id="cropWorkspace" hidden>
+      <div class="presets" id="cropPresets" role="group" aria-label="SNS 비율 프리셋"></div>
+
+      <div class="stage" id="cropStage">
+        <canvas id="cropCanvas" aria-label="크롭 미리보기 — 드래그해서 위치 조정"></canvas>
+      </div>
+
+      <div class="crop-controls">
+        <div class="slider-row">
+          <label for="cropX">가로 위치</label>
+          <input type="range" id="cropX" min="0" max="100" step="0.1" value="50">
+          <output id="cropXVal" class="num">50</output>
+        </div>
+        <div class="slider-row">
+          <label for="cropY">세로 위치</label>
+          <input type="range" id="cropY" min="0" max="100" step="0.1" value="50">
+          <output id="cropYVal" class="num">50</output>
+        </div>
+        <div class="slider-row">
+          <label for="cropZoom">확대</label>
+          <input type="range" id="cropZoom" min="100" max="300" step="1" value="100">
+          <output id="cropZoomVal" class="num">100%</output>
+        </div>
+      </div>
+
+      <div class="crop-bottom">
+        <div class="opt-block">
+          <span class="opt-label">출력 해상도</span>
+          <select id="cropOutSize" class="select" aria-label="출력 해상도">
+            <option value="native" selected>원본 크롭 그대로</option>
+            <option value="1080">긴 변 1080px</option>
+            <option value="2160">긴 변 2160px</option>
+          </select>
+        </div>
+        <div class="opt-block">
+          <span class="opt-label">저장 포맷</span>
+          <select id="cropFormat" class="select" aria-label="저장 포맷">
+            <option value="image/png" selected>PNG</option>
+            <option value="image/jpeg">JPEG</option>
+          </select>
+        </div>
+        <div class="crop-actions">
+          <span class="crop-info" id="cropInfo">—</span>
+          <button type="button" class="btn btn-primary" id="cropSave">크롭 이미지 저장</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="cropChange">다른 이미지</button>
+        </div>
+      </div>
+      <p class="last-export" id="cropLast" hidden></p>
+    </div>
+  </section>
+
+  <!-- ============ 3. EXIF STRIP ============ -->
+  <section class="panel" id="panel-exif" role="tabpanel" aria-labelledby="tab-exif" hidden>
+    <div class="card" id="exifPickCard">
+      <label class="dropzone" id="exifDrop" for="exifInput">
+        <span class="dz-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="dz-title">메타데이터를 지울 사진 선택</span>
+        <span class="dz-sub">JPG · PNG · WebP</span>
+      </label>
+      <input type="file" id="exifInput" accept="image/jpeg,image/png,image/webp,image/*" hidden>
+    </div>
+
+    <div class="card exif-workspace" id="exifWorkspace" hidden>
+      <div class="exif-preview">
+        <img id="exifThumb" alt="선택한 사진 미리보기">
+        <div class="exif-meta">
+          <p class="exif-name" id="exifName">—</p>
+          <p class="exif-sub" id="exifSub">—</p>
+          <div class="chips" id="exifOrigChips"></div>
+        </div>
+      </div>
+
+      <div class="options exif-opts">
+        <div class="opt-block">
+          <span class="opt-label">저장 포맷</span>
+          <div class="seg" role="group" aria-label="저장 포맷" id="exifFormat">
+            <button type="button" class="seg-btn is-active" data-value="image/jpeg">JPEG</button>
+            <button type="button" class="seg-btn" data-value="image/png">PNG</button>
+            <button type="button" class="seg-btn" data-value="image/webp">WebP</button>
+          </div>
+        </div>
+        <div class="opt-block">
+          <div class="opt-label-row">
+            <label class="opt-label" for="exifQuality">품질</label>
+            <output class="opt-value" id="exifQualityVal" for="exifQuality">92%</output>
+          </div>
+          <input type="range" id="exifQuality" min="10" max="100" step="1" value="92">
+          <p class="hint" id="exifQualityHint" hidden>PNG는 무손실 포맷이라 품질 설정이 적용되지 않아요.</p>
+        </div>
+      </div>
+
+      <div class="strip-result" id="exifResult" aria-live="polite">
+        <div class="strip-line">
+          <span class="strip-label">원본</span>
+          <span class="strip-val" id="exifOrigLine">—</span>
+        </div>
+        <div class="strip-line">
+          <span class="strip-label">재인코딩 결과</span>
+          <span class="strip-val" id="exifOutLine">—</span>
+        </div>
+        <div class="strip-line">
+          <span class="strip-label">출력 검사</span>
+          <span class="strip-val" id="exifCheckLine">—</span>
+        </div>
+      </div>
+
+      <div class="crop-actions">
+        <button type="button" class="btn btn-primary" id="exifSave" disabled>메타데이터 제거 후 저장</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="exifChange">다른 사진</button>
+      </div>
+
+      <div class="note-box">
+        <strong>이렇게 동작해요</strong>
+        <p>브라우저 Canvas로 이미지를 다시 인코딩하면서 카메라·촬영 시각·GPS 위치 같은 EXIF/XMP 메타데이터 블록을 통째로 떼어냅니다. 위 결과는 실제 출력 파일의 바이트를 검사해 EXIF 블록이 사라졌는지 확인한 값이에요. 원본 파일은 수정되지 않으며, 모든 처리는 내 기기에서만 이루어집니다. 화면에 보이는 사진 자체(픽셀)는 그대로 유지됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust" aria-label="PixelSnap 특징">
+    <div class="trust-item">
+      <span class="trust-icon">🔒</span>
+      <div><strong>100% 기기 내 처리</strong><p>어떤 파일도 서버로 올라가지 않습니다.</p></div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">⚡</span>
+      <div><strong>설치·회원가입 없음</strong><p>열자마자 바로 쓰는 무료 도구.</p></div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">📱</span>
+      <div><strong>모바일 최적화</strong><p>iPhone·Android 브라우저에서도 매끄럽게.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <span>© 2026 PixelSnap</span>
+  <span class="dot">·</span>
+  <span>브라우저에서만 동작하는 이미지 미니툴</span>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./js/app.js" defer></script>
+</body>
+</html>
