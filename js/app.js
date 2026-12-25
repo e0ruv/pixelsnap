@@ -531,7 +531,7 @@
 
     // corner handles
     const cl = Math.min(rw, rh) * 0.14;
-    cropCtx.strokeStyle = '#8b6cff';
+    cropCtx.strokeStyle = '#1f5eff';
     cropCtx.lineWidth = Math.max(3, dw / 240);
     cropCtx.lineCap = 'round';
     cropCtx.beginPath();
@@ -807,7 +807,7 @@
       ? `<span class="bad">남아 있음: ${found.join(', ')}</span>`
       : `<span class="ok">✓ EXIF·XMP·코멘트 블록 없음</span>`;
     exifSaveBtn.disabled = false;
-    window.__pixelsnapLastExif = { size: blob.size, type: blob.type, exif: meta.exif, xmp: meta.xmp, comment: meta.comment, origExif: E.meta.exif };
+    window.__pixelsnapLastExif = { size: blob.size, type: blob.type, quality: E.quality, exif: meta.exif, xmp: meta.xmp, comment: meta.comment, origExif: E.meta.exif };
   }
 
   exifSaveBtn.addEventListener('click', () => {
